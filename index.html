@@ -12,7 +12,6 @@
 --pf:"Playfair Display",Georgia,serif;--in:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 :root[data-theme="dark"]{--bg:#0f1f19;--paper:#172a22;--ink:#f1ecdc;--mid:#b6c2b8;--line:#2d473b;--tint:#1d332a;--btn:#1f7059;--m:#d46a63}
-:root[data-theme="dark"]{--bg:#0f1f19;--paper:#172a22;--ink:#f1ecdc;--mid:#b6c2b8;--line:#2d473b;--tint:#1d332a;--btn:#1f7059;--m:#d46a63}
 html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));height:100%}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--in);-webkit-font-smoothing:antialiased}
@@ -71,10 +70,10 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper
 .band .art{height:260px}
 .notice{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--m);border-radius:10px;padding:16px 20px;max-width:70ch;margin-bottom:40px}
 .notice p{margin:0;font-size:15px}.notice svg{color:var(--m);flex:none;width:22px;height:22px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .chip{min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:500;font-size:14px;cursor:pointer;transition:all .2s}
 .chip[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:#F7F3E6}
-.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.gal.g2{grid-template-columns:repeat(2,1fr)}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s var(--ease),border-color .2s}
 .card[hidden]{display:none}.card .art{height:200px;border-radius:0}
 .card .b{padding:22px 24px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
@@ -90,10 +89,13 @@ dl{margin:0;border:1px solid var(--line);background:var(--paper);border-radius:1
 dl div{display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line);font-size:15px}
 dl div:last-child{border:0}dt{font-weight:600}dd{margin:0;color:var(--mid)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--s)}
-.tl li{position:relative;padding:0 0 38px 32px}
-.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--m)}
-.tl b{display:block;font:700 22px var(--pf);margin-bottom:6px}.tl p{margin:0;color:var(--mid);max-width:50ch}
+.tl{list-style:none;margin:0;padding:0;max-width:720px}
+.tl li{position:relative;padding:0 0 44px 44px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:3px solid var(--m)}
+.tl li:last-child::before{background:var(--m)}
+.tl li:not(:last-child)::after{content:"";position:absolute;left:8px;top:27px;bottom:-9px;width:2px;background:var(--s)}
+.tl b{display:block;font:700 22px/1.6 var(--pf);margin-bottom:2px}.tl p{margin:0;color:var(--mid);max-width:50ch}
 .info{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:40px}
 .info>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px}
 .info h3{font-size:22px}.info p{margin:0;color:var(--mid);font-size:15px}.info svg{color:var(--m)}
@@ -116,7 +118,9 @@ footer small{grid-column:1/-1;border-top:1px solid rgba(247,243,230,.2);padding-
 section{padding:60px 0}.hero{padding:48px 0 64px}
 .quick .w{grid-template-columns:1fr 1fr}.quick a{border-bottom:1px solid var(--line);padding:24px 18px}
 .three,.gal{grid-template-columns:1fr}.work .art{height:260px}.sd .art{height:300px}
-dl div{grid-template-columns:1fr;gap:4px}.lead{font-size:17px;margin-bottom:32px}}
+dl div{grid-template-columns:1fr;gap:4px}.lead{font-size:17px;margin-bottom:32px}
+.sd,.two,.band .w,.work{grid-template-columns:1fr;gap:32px}.info{grid-template-columns:1fr}.gal.g2{grid-template-columns:1fr}.sd .art{height:320px!important}.pageh{padding-top:48px}
+footer .w{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 24px}footer .w>div:first-child{grid-column:1/-1}}
 
 :root{--eo:cubic-bezier(.23,1,.32,1);--eio:cubic-bezier(.77,0,.175,1)}
 .hero{padding:64px 0 72px;background:var(--bg);position:relative}
@@ -124,7 +128,7 @@ dl div{grid-template-columns:1fr;gap:4px}.lead{font-size:17px;margin-bottom:32px
 .hh{font-size:clamp(46px,8.6vw,124px);line-height:1.02;letter-spacing:-.02em;color:var(--g);max-width:11.5em;text-wrap:initial}
 :root[data-theme="dark"] .hh{color:#e4eedc}
 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.wd>span{display:inline-block;animation:up .9s var(--eo) both;animation-delay:calc(var(--i)*70ms + 80ms)}
+.wd>span{display:inline-block;animation:up .7s var(--eo) both;animation-delay:calc(var(--i)*55ms + 40ms)}
 .hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin:36px 0 44px}
 .hrow .d{font-size:19px;color:var(--mid);max-width:46ch;margin:0}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
@@ -169,10 +173,7 @@ header{transition:box-shadow .3s}header.sc{box-shadow:0 10px 30px -18px rgba(0,0
 @media (hover:hover){.card:hover .art img{transform:scale(1.05)}.card .go{transition:transform .25s var(--eo)}.card:hover .go{transform:translateX(4px)}.quick a{transition:background .2s,transform .2s var(--eo)}}
 .card:active,.jr:active,.quick a:active{transform:scale(.985)}
 .chip{transition:background .2s,color .2s,border-color .2s,transform .16s var(--eo)}.chip:active{transform:scale(.96)}
-.card.pop{animation:rise .45s var(--eo) both;animation-delay:var(--d,0s)}
-[data-v]:not([hidden]){animation:vin .3s var(--eo)}
-@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s var(--eo),transform .6s var(--eo);transition-delay:var(--d,0ms)}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .42s var(--eo),transform .42s var(--eo);transition-delay:var(--d,0ms)}
 .js .rv.in{opacity:1;transform:none}
 .links.open{animation:menu .22s var(--eo);transform-origin:top}
 @keyframes menu{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
@@ -226,12 +227,12 @@ header{transition:box-shadow .3s}header.sc{box-shadow:0 10px 30px -18px rgba(0,0
 @media (hover:hover){.jin li a:hover{padding-left:8px;color:var(--s)}.jin li a:hover::after{opacity:1}}
 .jpn:not(.act) .jgo,.jpn:not(.act) li a{visibility:hidden}
 /* explore + story */
-.srch{position:relative;max-width:420px;margin-top:8px}
+.srch{position:relative;max-width:420px;margin:8px 0 16px}
 .srch input{width:100%;height:48px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);padding:0 18px 0 46px;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s}
 .srch input:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 18%,transparent)}
 .srch svg{position:absolute;left:16px;top:11px;color:var(--mid)}
-.cnt{margin:0;color:var(--mid);font-size:14px}
-.empty{text-align:center;padding:64px 0;display:flex;flex-direction:column;align-items:center;gap:10px}.empty b{font:700 26px var(--pf)}.empty p{margin:0;color:var(--mid)}
+.cnt{margin:0 0 16px;color:var(--mid);font-size:14px}
+.empty[hidden]{display:none}.empty{text-align:center;padding:64px 0;display:flex;flex-direction:column;align-items:center;gap:10px}.empty b{font:700 26px var(--pf)}.empty p{margin:0;color:var(--mid)}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .pn a{display:flex;flex-direction:column;gap:6px;padding:24px 28px;border:1px solid var(--line);border-radius:16px;background:var(--paper);transition:transform .25s var(--eo),border-color .2s}
 .pn a:last-child{text-align:right}.pn b{font:700 22px var(--pf)}.pn small{color:var(--m);font-weight:600}.pn a:active{transform:scale(.985)}
@@ -306,7 +307,7 @@ header{transition:box-shadow .3s}header.sc{box-shadow:0 10px 30px -18px rgba(0,0
 <div><p class="eyebrow" id="sk2"></p><h1 class="h2" id="st" style="font-size:clamp(34px,5vw,56px)"></h1><div class="ptxt" id="sb"></div></div></div></div></section>
 <section class="tint"><div class="w two"><div><p class="eyebrow">Details</p><h2 class="h2">About this item</h2><p class="lead" style="margin:0">Anything we can’t confirm is left out rather than guessed.</p></div>
 <dl><div><dt>Date</dt><dd><span class="tag">Pending verification</span></dd></div><div><dt>Creator</dt><dd><span class="tag">Pending verification</span></dd></div><div><dt>Origin</dt><dd><span class="tag">Pending verification</span></dd></div><div><dt>Collection</dt><dd>Mussoorie Library</dd></div></dl></div></section>
-<section><div class="w"><p class="eyebrow">Keep exploring</p><h2 class="h2">Related stories</h2><p class="lead">Shown only where there is a clear connection.</p><div class="gal" id="rel" style="grid-template-columns:repeat(2,1fr)"></div></div></section>
+<section><div class="w"><p class="eyebrow">Keep exploring</p><h2 class="h2">Related stories</h2><p class="lead">Shown only where there is a clear connection.</p><div class="gal g2" id="rel"></div></div></section>
 <section style="padding:0 0 88px"><div class="w pn" id="pn"></div></section>
 </div>
 
@@ -326,7 +327,7 @@ header{transition:box-shadow .3s}header.sc{box-shadow:0 10px 30px -18px rgba(0,0
 <div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Opening hours</h3><p>Days and times</p><span class="tag">Confirm with library</span></div>
 <div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 5-6 8-6s7 1 8 6"/></svg><h3>Access and fees</h3><p>Who can enter, who can borrow, and any fee.</p><span class="tag">Confirm with library</span></div>
 <div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg><h3>Photography</h3><p>What visitors may photograph inside.</p><span class="tag">Confirm with library</span></div></div>
-<div class="art v2 map"><svg viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice"><use href="#mt" y="150" width="600" height="110" style="color:#0B4D3B"/><circle cx="300" cy="100" r="11" fill="#8B2E2E"/><text x="300" y="140" text-anchor="middle" fill="#0B4D3B" font-family="Inter,sans-serif" font-size="15" font-weight="600">Map to come</text></svg></div></div></section>
+<div class="art v2 map"><svg viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice"><use href="#mt" y="140" width="1200" height="140" style="color:#0B4D3B"/><circle cx="600" cy="88" r="11" fill="#8B2E2E"/><text x="600" y="132" text-anchor="middle" fill="#0B4D3B" font-family="Inter,sans-serif" font-size="15" font-weight="600">Map to come</text></svg></div></div></section>
 </div>
 </main>
 
@@ -347,35 +348,72 @@ const S=[["The Reading Room","t","A quiet room where the library’s story is st
 ["A Window on the Himalaya","m","The library and the view that surrounds it.","Mussoorie’s hills and weather shape daily life, and the library has always been part of that setting.","More will be added as the library confirms it."],
 ["Readers of the Hills","m","The community that keeps the library alive.","A library is a sanctuary of ideas, and it lives through the people who read, learn and belong here.","Stories from readers will be shared with consent."]];
 const V=["v0","v1","v2"],O={t:0,c:1,m:2};
+Object.keys(J).forEach(k=>J[k][1]=S.filter(s=>s[1]===k).length+' stories');
 const K=['read', 'iron', 'arch', 'cab', 'veranda', 'table'];
-const art=(k,h,i)=>`<div class="art ${V[O[k]]}" ${h?`style="height:${h}px"`:""}><img src="${IM[K[i]]}" alt="${S[i][0].replace('&amp;','&')}" loading="lazy"></div>`;
+const art=(k,h,i)=>`<div class="art ${V[O[k]]}" ${h?`style="height:${h}px"`:""}><img src="${IM[K[i]]}" alt="${S[i][0].replace('&amp;','&')}"></div>`;
 const card=(s,i)=>`<a class="card" data-t="${s[1]}" href="#story-${i+1}">${art(s[1],0,i)}<div class="b"><small>${J[s[1]][0]}</small><h3>${s[0]}</h3><p>${s[2]}</p><span class="go">Read story →</span></div></a>`;
 $('#gal').innerHTML=S.map(card).join('');
-const JP={t:'hall',c:'arch',m:'veranda'};$('#jrs').className='jp';$('#jrs').innerHTML=Object.keys(J).map((k,n)=>`<article class="jpn${n?'':' act'}" tabindex="0" aria-label="${J[k][0]}"><img src="${IM[JP[k]]}" alt="" loading="lazy"><div class="jin"><span class="jn">0${n+1} · ${J[k][1]}</span><h3>${J[k][0]}</h3><p class="jc">A short trail through related stories.</p><ul>${S.map((s,i)=>s[1]===k?`<li><a href="#story-${i+1}">${s[0]}</a></li>`:'').join('')}</ul><a class="btn r jgo" href="#explore" data-j="${k}">Open journey <span class="ar">→</span></a></div></article>`).join('');
-$('#fj').innerHTML=Object.keys(J).map(k=>`<li><a href="#explore">${J[k][0]}</a></li>`).join('');
+const JP={t:'hall',c:'arch',m:'veranda'};$('#jrs').className='jp';$('#jrs').innerHTML=Object.keys(J).map((k,n)=>`<article class="jpn${n?'':' act'}" tabindex="0" aria-label="${J[k][0]}"><img src="${IM[JP[k]]}" alt=""><div class="jin"><span class="jn">0${n+1} · ${J[k][1]}</span><h3>${J[k][0]}</h3><p class="jc">A short trail through related stories.</p><ul>${S.map((s,i)=>s[1]===k?`<li><a href="#story-${i+1}">${s[0]}</a></li>`:'').join('')}</ul><a class="btn r jgo" href="#explore" data-j="${k}">Open journey <span class="ar">→</span></a></div></article>`).join('');
+$('#fj').innerHTML=Object.keys(J).map(k=>`<li><a href="#explore" data-j="${k}">${J[k][0]}</a></li>`).join('');
 $('#fl').innerHTML=`<button class="chip" data-f="all" aria-pressed="true">All stories</button>`+Object.keys(J).map(k=>`<button class="chip" data-f="${k}" aria-pressed="false">${J[k][0]}</button>`).join('');
 const vs=$$('[data-v]'),ls=$$('.links a'),lk=$('#lk'),bg=$('#bg');
-function filt(f){$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));$$('#gal .card').forEach(k=>k.hidden=f!=='all'&&k.dataset.t!==f)}
-function route(){let h=location.hash.slice(1)||'home',n=0;
-if(/^story-[1-6]$/.test(h)){n=+h.slice(6)-1;const s=S[n];
+const rmq=matchMedia('(prefers-reduced-motion:reduce)'),EO='cubic-bezier(.23,1,.32,1)';
+history.scrollRestoration='manual';
+let JF=null,navTok=0,exitA=null;
+function filt(f){}
+/* staggered rise: transform+opacity only, interruptible, skipped for reduced motion */
+const rise=(els,base=0,step=45,dist=14,dur=320)=>{if(rmq.matches)return;els.filter(Boolean).forEach((el,i)=>el.animate([{opacity:0,transform:`translateY(${dist}px)`},{opacity:1,transform:'none'}],{duration:dur,delay:base+Math.min(i,8)*step,easing:EO,fill:'backwards'}))};
+const ENT={
+home:v=>{if(!rmq.matches)v.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'})},
+explore:v=>{rise($$('#explore .pageh .w > *:not(.gal):not(.empty)'));rise($$('#gal .card:not([hidden])'),200,45,12,300)},
+story:v=>rise([...v.querySelectorAll('.crumb,.sd .art,.sd>div:last-child>*')]),
+'our-story':v=>rise([...v.querySelectorAll('.pageh .w>div:first-child>*,.pageh .art')]),
+'plan-a-visit':v=>rise([...v.querySelectorAll('.pageh .w>.eyebrow,.pageh .w>h1,.pageh .w>.lead,.info>div,.map')])};
+const TT={home:'Mussoorie Library – Digital Heritage Cabinet',explore:'Explore Heritage – Mussoorie Library','our-story':'Our Story – Mussoorie Library','plan-a-visit':'Plan a Visit – Mussoorie Library'};
+const isStory=h=>/^story-[1-6]$/.test(h);
+function fill(raw){
+if(isStory(raw)){const n=+raw.slice(6)-1,s=S[n];
 $('#sc').innerHTML=s[0];$('#sk2').textContent=J[s[1]][0];$('#st').innerHTML=s[0];$('#sa').outerHTML=art(s[1],500,n).replace('class="art','id="sa" class="art');
 $('#sb').innerHTML=`<p>${s[3]}</p><p class="pg">${s[2]}</p><p>${s[4]}</p>`;
-$('#rel').innerHTML=S.map((x,i)=>[x,i]).filter(([x,i])=>x[1]===s[1]&&i!==n||0).concat(S.map((x,i)=>[x,i]).filter(([x,i])=>x[1]!==s[1]&&i!==n)).slice(0,2).map(([x,i])=>card(x,i)).join('');
-const a=(n+5)%6,b=(n+1)%6;$('#pn').innerHTML=`<a href="#story-${a+1}"><small>← Previous</small><b>${S[a][0]}</b></a><a href="#story-${b+1}"><small>Next →</small><b>${S[b][0]}</b></a>`;document.title=s[0].replace('&amp;','&')+' – Mussoorie Library';h='story'}
-else if(!vs.some(v=>v.id===h))h='home';
-if(h!=='story')document.title=({home:'Mussoorie Library – Digital Heritage Cabinet',explore:'Explore Heritage – Mussoorie Library','our-story':'Our Story – Mussoorie Library','plan-a-visit':'Plan a Visit – Mussoorie Library'})[h];vs.forEach(v=>v.hidden=v.id!==h);const act=h==='story'?'explore':h;
+$('#rel').innerHTML=S.map((x,i)=>[x,i]).filter(([x,i])=>x[1]===s[1]&&i!==n).concat(S.map((x,i)=>[x,i]).filter(([x,i])=>x[1]!==s[1]&&i!==n)).slice(0,2).map(([x,i])=>card(x,i)).join('');
+const a=(n+5)%6,b=(n+1)%6;$('#pn').innerHTML=`<a href="#story-${a+1}"><small>← Previous</small><b>${S[a][0]}</b></a><a href="#story-${b+1}"><small>Next →</small><b>${S[b][0]}</b></a>`;
+document.title=s[0].replace('&amp;','&')+' – Mussoorie Library';return 'story'}
+const id=vs.some(v=>v.id===raw)?raw:'home';document.title=TT[id];return id}
+function route(first){
+const raw=location.hash.slice(1)||'home',tok=++navTok;
+const tgt=isStory(raw)?'story':vs.some(v=>v.id===raw)?raw:'home';
+const cur=vs.find(v=>!v.hidden),act=tgt==='story'?'explore':tgt;
+/* nav state updates on the click itself, not after the page swap */
 ls.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+act));
 lk.classList.remove('open');bg.setAttribute('aria-expanded',false);
-if(location.hash!=='#journeys'){scrollTo(0,0);$('#main').focus({preventScroll:true})}}
-addEventListener('hashchange',route);route();
+const sm=rmq.matches?'auto':'smooth';
+if(!first&&cur&&cur.id==='home'&&tgt==='home'){raw==='journeys'?$('#journeys').scrollIntoView({behavior:sm}):scrollTo({top:0,behavior:sm});return}
+const swap=()=>{if(tok!==navTok)return;if(exitA){exitA.cancel();exitA=null}
+const id=fill(raw);
+if(id==='explore'){const f=JF||'all';JF=null;$('#q').value='';FQ='';filt(f,false)}
+vs.forEach(v=>v.hidden=v.id!==id);
+scrollTo(0,0);$('#main').focus({preventScroll:true});
+if(raw==='journeys')$('#journeys').scrollIntoView();
+if(!(first&&id==='home'))ENT[id](document.getElementById(id))};
+if(first||!cur||rmq.matches){swap();return}
+if(exitA){swap();return}
+exitA=cur.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-6px)'}],{duration:110,easing:'ease-out',fill:'forwards'});
+exitA.onfinish=swap}
+addEventListener('hashchange',()=>route());
 bg.onclick=()=>{const o=lk.classList.toggle('open');bg.setAttribute('aria-expanded',o)};
-document.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)filt(c.dataset.f);const j=e.target.closest('[data-j]');if(j&&!e.defaultPrevented)setTimeout(()=>filt(j.dataset.j),0)});
-
+document.addEventListener('click',e=>{
+const j=e.target.closest('[data-j]');if(j&&!e.defaultPrevented)JF=j.dataset.j;
+const c=e.target.closest('.chip');if(c){filt(c.dataset.f);return}
+const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented)return;
+const h=a.getAttribute('href');if(h==='#')return;
+const sm=rmq.matches?'auto':'smooth';
+if(h==='#journeys'&&!$('#home').hidden){e.preventDefault();if(location.hash!==h)history.pushState(null,'',h);$('#journeys').scrollIntoView({behavior:sm});return}
+if(h===(location.hash||'#home')){e.preventDefault();lk.classList.remove('open');bg.setAttribute('aria-expanded',false);if(JF&&h==='#explore'){filt(JF);JF=null}scrollTo({top:0,behavior:sm})}});
 
 /* ===== round 2 ===== */
 (()=>{const L=$('#cabl'),Vw=$('#cabv');let z=1,cur=-1;
 L.innerHTML=S.map((s,i)=>`<li role="presentation"><button class="cbt" role="tab" aria-selected="false" data-i="${i}"><i>0${i+1}</i><span><b>${s[0]}</b><small>${J[s[1]][0]}</small></span><em>→</em></button></li>`).join('');
-Vw.innerHTML=S.map((s,i)=>`<div class="ci"><img src="${IM[K[i]]}" alt="${s[0].replace('&amp;','&')}" loading="lazy"></div>`).join('')+'<div class="cp"><small id="cj"></small><p id="cl"></p><a class="btn r" id="cg" href="#story-1">Read the story <span class="ar">→</span></a></div>';
+Vw.innerHTML=S.map((s,i)=>`<div class="ci"><img src="${IM[K[i]]}" alt="${s[0].replace('&amp;','&')}"></div>`).join('')+'<div class="cp"><small id="cj"></small><p id="cl"></p><a class="btn r" id="cg" href="#story-1">Read the story <span class="ar">→</span></a></div>';
 const bt=$$('.cbt'),ci=$$('.ci'),cp=$('.cp');
 const pick=i=>{if(i===cur)return;const o=cur;cur=i;bt.forEach((b,k)=>b.setAttribute('aria-selected',k===i));ci[i].style.zIndex=++z;ci[i].classList.add('on');if(o>=0){const e=ci[o];setTimeout(()=>{if(cur!==o)e.classList.remove('on')},750)}$('#cj').textContent=J[S[i][1]][0];$('#cl').textContent=S[i][2];$('#cg').href='#story-'+(i+1);cp.classList.remove('sw');void cp.offsetWidth;cp.classList.add('sw')};
 bt.forEach((b,i)=>{b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')pick(i)});b.addEventListener('focus',()=>pick(i));b.addEventListener('click',()=>{if(cur===i)location.hash='story-'+(i+1);else pick(i)})});
@@ -405,7 +443,7 @@ addEventListener('scroll',()=>document.querySelector('header').classList.toggle(
 (()=>{if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const sel='.cabx,.jp,.three>*,.gal>*,.info>div,.tl li,.work>*,.band .w>*,section>.w>.eyebrow,section>.w>.h2,section>.w>.lead,.sd>*,.two>*';
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.classList.remove('rv','in'),900)}}),{rootMargin:'0px 0px -6% 0px'});
-$$(sel).forEach(el=>{if(el.closest('.hero'))return;const k=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',Math.min(k,5)*70+'ms');el.classList.add('rv');io.observe(el)})})();
+$$(sel).forEach(el=>{if(el.closest('.hero,.pageh'))return;const k=[...el.parentNode.children].indexOf(el);el.style.setProperty('--d',Math.min(k,5)*70+'ms');el.classList.add('rv');io.observe(el)})})();
 (()=>{const root=document.documentElement,tg=$('#tg');const sync=()=>tg.setAttribute('aria-label',root.dataset.theme==='dark'?'Switch to light theme':'Switch to dark theme');sync();
 tg.onclick=()=>{const nx=root.dataset.theme==='dark'?'light':'dark';const ap=()=>{root.dataset.theme=nx;try{localStorage.setItem('ml-theme',nx)}catch(e){}sync()};document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches?document.startViewTransition(ap):ap()}})();
 $('#sk').onclick=e=>{e.preventDefault();$('#main').focus()};
@@ -415,9 +453,12 @@ const loop=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;sd.style.transform=`translate3d(${x}
 const kick=()=>{if(!run){run=1;requestAnimationFrame(loop)}};
 sl.addEventListener('pointermove',e=>{const r=sl.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*-16;ty=((e.clientY-r.top)/r.height-.5)*-10;kick()});sl.addEventListener('pointerleave',()=>{tx=ty=0;kick()})})();
 let FF='all',FQ='';
-const apply=()=>{let n=0,k=0;$$('#gal .card').forEach(c=>{const ok=(FF==='all'||c.dataset.t===FF)&&(!FQ||c.textContent.toLowerCase().includes(FQ));c.hidden=!ok;if(ok){n++;c.style.setProperty('--d',k++*50+'ms');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}});$('#cnt').textContent='Showing '+n+' of '+S.length+' stories';$('#empty').hidden=n>0};
-filt=function(f){FF=f;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));apply()};
-$('#q').addEventListener('input',e=>{FQ=e.target.value.trim().toLowerCase();apply()});$('#clr').onclick=()=>{$('#q').value='';FQ='';filt('all')};apply();
+const apply=(anim=true)=>{let n=0;const vis=[];$$('#gal .card').forEach(c=>{const hay=c.dataset.s||(c.dataset.s=[...c.querySelectorAll('small,h3,p')].map(x=>x.textContent).join(' ').toLowerCase());const ok=(FF==='all'||c.dataset.t===FF)&&(!FQ||hay.includes(FQ));c.hidden=!ok;if(ok){n++;vis.push(c)}});if(anim)rise(vis,0,40,10,260);$('#cnt').textContent='Showing '+n+' of '+S.length+' stories';$('#empty').hidden=n>0};
+filt=function(f,anim=true){FF=f;$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===f));apply(anim)};
+/* typing in search is high-frequency: no animation */
+$('#q').addEventListener('input',e=>{FQ=e.target.value.trim().toLowerCase();apply(false)});$('#clr').onclick=()=>{$('#q').value='';FQ='';filt('all')};apply(false);
+route(true);
+(window.requestIdleCallback||setTimeout)(()=>$$('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));
 </script>
 </body>
 </html>
